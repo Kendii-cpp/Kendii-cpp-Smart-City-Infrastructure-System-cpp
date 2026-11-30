@@ -1,34 +1,38 @@
 # 📘 Technical Manual & Quality Assurance Documentation
+
 **Project Title:** Smart City Infrastructure System (C++)  
 **Course:** Data Structures and Algorithms  
-**Prepared by:** Boniquit, Justine Reign, P. (QA / Documentation / Technical Lead)
+**Prepared by:** Baniqued, Justine Reign, P (QA / Documentation / Technical Lead)
 
 ---
 
 ## 1. System Overview
-The **Smart City Infrastructure System** is a console-based C++ application designed to simulate centralized urban management. It enables city administrators to record, monitor, update, search, and sort data across five core public sectors: **Roads & Transportation**, **Public Facilities**, **Emergency Services**, **Utilities**, and **Citizen Service Requests**.
+
+The Smart City Infrastructure System is a console-based C++ application designed to simulate centralized urban management. It enables city administrators to record, monitor, update, search, and sort data across five core public sectors: **Roads & Transportation, Public Facilities, Emergency Services, Utilities, and Citizen Service Requests**.
 
 ---
 
 ## 2. Project Team & Responsibilities
 
-| # | Member Name | Role | Core Technical Focus |
-| :--- | :--- | :--- | :--- |
-| 1 | **Delacruz, Kandiess, P.** | Project Leader / System Integration | Main menu flow, module integration, statistics |
-| 2 | **Manzon, Deryll Angelene, F.** | Data Management Developer | CRUD operations using structs and static arrays |
-| 3 | **Chen, Adelyn Kaye, R.** | Algorithm Developer | Linear Search, Binary Search, and Bubble Sort |
-| 4 | **Castro, Alyana Jade, F.** | Memory & Pointer Developer | Dynamic memory allocation (`new[]`/`delete[]`) and pointers |
-| 5 | **Espejo, Saira Ann, P.** | Matrix & Analytics Developer | 2D Adjacency Matrix for district road connectivity |
-| 6 | **Boniquit, Justine Reign, P.** | QA / Documentation / Technical Lead | Input validation testing, bug tracking, manual, repo organization |
+| Role | Core Technical Focus |
+| :--- | :--- |
+| **Project Leader / System Integration** | Main menu flow, module integration, statistics |
+| **Data Management Developer** | CRUD operations using structs and static arrays |
+| **Algorithm Developer** | Linear Search, Binary Search, and Bubble Sort |
+| **Memory & Pointer Developer** | Dynamic memory allocation (`new[]` / `delete[]`) and pointers |
+| **Matrix & Analytics Developer** | 2D Adjacency Matrix for district road connectivity |
+| **QA / Documentation / Technical Lead** | Input validation testing, bug tracking, manual, repo organization |
 
 ---
 
 ## 3. Repository & Code Architecture
+
 The project follows a modular C++ architecture separated into header and source files, alongside a consolidated file for online compilers:
 
-* **`include/` (Header Files `.h`):** Defines data structures (`struct`) and function declarations (`common.h`, `roads.h`, `facilities.h`, `emergency.h`, `utilities.h`, `requests.h`, `algorithms.h`, `matrix.h`).
-* **`src/` (Source Files `.cpp`):** Contains the implementation logic for each module (`roads.cpp`, `facilities.cpp`, `emergency.cpp`, `utilities.cpp`, `requests.cpp`, `search.cpp`, `sorting.cpp`, `matrix.cpp`, `main.cpp`).
-* **`smartcity_single.cpp`:** Single-file build for browser-based compilers (e.g., Programiz).
+* `include/` (**Header Files - `.h`**): Defines data structures (`struct`) and function declarations (`common.h`, `roads.h`, `facilities.h`, `emergency.h`, `utilities.h`, `requests.h`, `algorithms.h`, `matrix.h`).
+  > **Note on File Extensions:** The **`.h`** extension stands for **Header** (C++ Header File). These files serve as the blueprint or interface of each module—declaring functions, constants, and `struct` definitions so they can be shared across multiple `.cpp` (C++ Source) files without duplicating code.
+* `src/` (**Source Files - `.cpp`**): Contains the implementation logic for each module (`roads.cpp`, `facilities.cpp`, `emergency.cpp`, `utilities.cpp`, `requests.cpp`, `search.cpp`, `sorting.cpp`, `matrix.cpp`, `main.cpp`).
+* `smartcity_single.cpp`: Single-file build for browser-based compilers (e.g., Programiz).
 
 ---
 
@@ -44,28 +48,28 @@ The project follows a modular C++ architecture separated into header and source 
 * **Pointer Demonstration:** Includes `pointerDemo()` under System Information to illustrate memory addresses (`&`), pointer variables (`*`), and dereferencing.
 
 ### C. Searching & Sorting Algorithms (`search.cpp` & `sorting.cpp`)
-* **Linear Search — $O(n)$:** Sequentially checks each `Road` record by ID. Works on unsorted data.
-* **Binary Search — $O(\log n)$:** Repeatedly divides the search interval in half. Automatically invokes `bubbleSort()` by ID beforehand to guarantee valid results.
-* **Bubble Sort — $O(n^2)$:** Compares adjacent `Road` records and swaps them based on the selected mode (`1 = ID`, `2 = Name`, `3 = Condition`). Optimized with a `swapped` boolean flag for $O(n)$ best-case performance on already-sorted lists.
+* **Linear Search – $O(n)$:** Sequentially checks each `Road` record by ID. Works on unsorted data.
+* **Binary Search – $O(\log n)$:** Repeatedly divides the search interval in half. Automatically invokes `bubbleSort()` by ID beforehand to guarantee valid results.
+* **Bubble Sort – $O(n^2)$:** Compares adjacent `Road` records and swaps them based on the selected mode (`1` = ID, `2` = Name, `3` = Condition). Optimized with a `swapped` boolean flag for $O(n)$ best-case performance on already-sorted lists.
 
 ### D. 2D Adjacency Matrix (`matrix.cpp`)
-* **Graph Representation:** Uses a `4x4` 2D integer array (`roadMatrix[4][4]`) representing **Districts A, B, C, and D**, where `1` indicates a direct road connection and `0` indicates no direct route.
+* **Graph Representation:** Uses a `4x4` 2D integer array (`roadMatrix[4][4]`) representing Districts A, B, C, and D, where `1` indicates a direct road connection and `0` indicates no direct route.
 * **Analytics:** Uses nested loops ($O(n^2)$) to display the matrix and sum rows to count total road connections per district.
 
 ---
 
 ## 5. Quality Assurance (QA) Test Cases
 
-| Test ID | Module / Function | Test Scenario | Expected Behavior | Actual Result | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **TC-01** | `common.h` (`getInt`) | Enter letters (`abc`) in numeric prompt | Display error message and re-prompt without infinite loop | Handled via `cin.clear()` & `cin.ignore()` | **Passed** |
-| **TC-02** | `common.h` (`getText`) | Submit blank/empty text input | Display `"Input cannot be empty."` | Rejected empty input | **Passed** |
-| **TC-03** | CRUD Modules | Add a record with a duplicate ID | Display `"That ID already exists."` | Blocked duplicate entry | **Passed** |
-| **TC-04** | Static Arrays | Exceed `MAX_RECORDS` (`50`) | Display `"Storage is full."` | Enforced array boundary | **Passed** |
-| **TC-05** | `utilities.cpp` | Exceed user-defined `utilCapacity` | Display `"Utility storage is full."` | Enforced dynamic limit | **Passed** |
-| **TC-06** | Array Deletion | Delete a middle element in an array | Shift trailing records left cleanly | Zero data gaps | **Passed** |
-| **TC-07** | `search.cpp` | Execute Binary Search on unsorted roads | Auto-sort by ID first, then locate target | Returned accurate index | **Passed** |
-| **TC-08** | Memory Cleanup | Exit system (`0`) after Utility usage | Execute `delete[] utilities` cleanly | No memory leaks | **Passed** |
+| Test ID | Module / Function | Test Scenario | Expected Result | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **TC-01** | `common.h` (`getInt`) | Enter letters (`abc`) in numeric prompt | Rejects input, displays error, and re-prompts cleanly | ✅ Pass |
+| **TC-02** | `common.h` (`getText`) | Submit blank/empty text input | Rejects empty string and requires valid text | ✅ Pass |
+| **TC-03** | CRUD Modules | Add a record with a duplicate ID | Prevents duplicate entry and notifies user | ✅ Pass |
+| **TC-04** | Static Arrays | Exceed `MAX_RECORDS` (`50`) | Blocks addition and displays capacity limit warning | ✅ Pass |
+| **TC-05** | `utilities.cpp` | Exceed user-defined `utilCapacity` | Blocks addition and prevents out-of-bounds write | ✅ Pass |
+| **TC-06** | Array Deletion | Delete a middle element in an array | Shifts remaining records left with no memory gaps | ✅ Pass |
+| **TC-07** | `search.cpp` | Execute Binary Search on unsorted roads | Auto-sorts records by ID first, then finds target | ✅ Pass |
+| **TC-08** | Memory Cleanup | Exit system (`0`) after Utility usage | Frees heap memory via `delete[]` and sets `nullptr` | ✅ Pass |
 
 ---
 
@@ -84,6 +88,7 @@ The project follows a modular C++ architecture separated into header and source 
 ---
 
 ## 7. Compilation & Execution Guide
+
 * **Local Multi-File Build (GCC/G++):**
   ```bash
   g++ src/*.cpp -Iinclude -o smartcity
