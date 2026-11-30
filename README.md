@@ -37,3 +37,5 @@ validation.
 | 3 | Chen, Adelyn Kaye, R. | Algorithm Developer |
 | 4 | Castro, Alyana Jade, F. | Memory & Pointer Developer |
 | 5 | Espejo, Saira Ann, P. | Matrix & Analytics Developer |
+| 6 | Boniquit, Justine Reign, P. | QA / Documentation / Technical Lead |
+
