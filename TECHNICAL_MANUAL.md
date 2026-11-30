@@ -2,37 +2,37 @@
 
 **Project Title:** Smart City Infrastructure System (C++)  
 **Course:** Data Structures and Algorithms  
-**Prepared by:** Baniqued, Justine Reign, P (QA / Documentation / Technical Lead)
+**Prepared by:** Boniquit, Justine Reign, P. (QA / Documentation / Technical Lead)
 
 ---
 
 ## 1. System Overview
 
-The Smart City Infrastructure System is a console-based C++ application designed to simulate centralized urban management. It enables city administrators to record, monitor, update, search, and sort data across five core public sectors: **Roads & Transportation, Public Facilities, Emergency Services, Utilities, and Citizen Service Requests**.
+The **Smart City Infrastructure System** is a console-based C++ application designed to simulate centralized urban management. It enables city administrators to record, monitor, update, search, and sort data across five core public sectors: **Roads & Transportation, Public Facilities, Emergency Services, Utilities, and Citizen Service Requests**.
 
 ---
 
 ## 2. Project Team & Responsibilities
 
-| Role | Core Technical Focus |
-| :--- | :--- |
-| **Project Leader / System Integration** | Main menu flow, module integration, statistics |
-| **Data Management Developer** | CRUD operations using structs and static arrays |
-| **Algorithm Developer** | Linear Search, Binary Search, and Bubble Sort |
-| **Memory & Pointer Developer** | Dynamic memory allocation (`new[]` / `delete[]`) and pointers |
-| **Matrix & Analytics Developer** | 2D Adjacency Matrix for district road connectivity |
-| **QA / Documentation / Technical Lead** | Input validation testing, bug tracking, manual, repo organization |
+| # | Member Name | Role | Core Technical Focus |
+| :--- | :--- | :--- | :--- |
+| 1 | **Delacruz, Kandiess, P.** | Project Leader / System Integration | Main menu flow, module integration, statistics |
+| 2 | **Manzon, Deryll Angelene, F.** | Data Management Developer | CRUD operations using structs and static arrays |
+| 3 | **Chen, Adelyn Kaye, R.** | Algorithm Developer | Linear Search, Binary Search, and Bubble Sort |
+| 4 | **Castro, Alyana Jade, F.** | Memory & Pointer Developer | Dynamic memory allocation (`new[]` / `delete[]`) and pointers |
+| 5 | **Espejo, Saira Ann, P.** | Matrix & Analytics Developer | 2D Adjacency Matrix for district road connectivity |
+| 6 | **Boniquit, Justine Reign, P.** | QA / Documentation / Technical Lead | Input validation testing, bug tracking, manual, repo organization |
 
 ---
 
 ## 3. Repository & Code Architecture
 
-The project follows a modular C++ architecture separated into header and source files, alongside a consolidated file for online compilers:
+The project follows a modular C++ architecture separated into header and source files, alongside a consolidated file for online compilation:
 
 * `include/` (**Header Files - `.h`**): Defines data structures (`struct`) and function declarations (`common.h`, `roads.h`, `facilities.h`, `emergency.h`, `utilities.h`, `requests.h`, `algorithms.h`, `matrix.h`).
   > **Note on File Extensions:** The **`.h`** extension stands for **Header** (C++ Header File). These files serve as the blueprint or interface of each module—declaring functions, constants, and `struct` definitions so they can be shared across multiple `.cpp` (C++ Source) files without duplicating code.
 * `src/` (**Source Files - `.cpp`**): Contains the implementation logic for each module (`roads.cpp`, `facilities.cpp`, `emergency.cpp`, `utilities.cpp`, `requests.cpp`, `search.cpp`, `sorting.cpp`, `matrix.cpp`, `main.cpp`).
-* `smartcity_single.cpp`: Single-file build for browser-based compilers (e.g., Programiz).
+* `smartcity_single.cpp`: Single-file build compiled and executed using **Programiz** (Online C++ Compiler).
 
 ---
 
@@ -53,7 +53,7 @@ The project follows a modular C++ architecture separated into header and source 
 * **Bubble Sort – $O(n^2)$:** Compares adjacent `Road` records and swaps them based on the selected mode (`1` = ID, `2` = Name, `3` = Condition). Optimized with a `swapped` boolean flag for $O(n)$ best-case performance on already-sorted lists.
 
 ### D. 2D Adjacency Matrix (`matrix.cpp`)
-* **Graph Representation:** Uses a `4x4` 2D integer array (`roadMatrix[4][4]`) representing Districts A, B, C, and D, where `1` indicates a direct road connection and `0` indicates no direct route.
+* **Graph Representation:** Uses a `4x4` 2D integer array (`roadMatrix`) representing Districts A, B, C, and D, where `1` indicates a direct road connection and `0` indicates no direct route.
 * **Analytics:** Uses nested loops ($O(n^2)$) to display the matrix and sum rows to count total road connections per district.
 
 ---
@@ -94,4 +94,4 @@ The project follows a modular C++ architecture separated into header and source 
   g++ src/*.cpp -Iinclude -o smartcity
   ./smartcity
   ```
-* **Online Compiler Build:** Run `smartcity_single.cpp` directly in any standard C++11+ web compiler.
+* **Online Compiler Build (Programiz):** Run `smartcity_single.cpp` directly in the **Programiz Online C++ Compiler**.
