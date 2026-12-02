@@ -5,8 +5,7 @@
 #include "common.h"
 using namespace std;
 
-// LINEAR SEARCH: check each record one by one from the start.
-// Works on unsorted data. Time: O(n)
+// Linear search by ID
 int linearSearch(const Road arr[], int n, int id) {
     for (int i = 0; i < n; i++) {
         if (arr[i].id == id) return i;
@@ -14,23 +13,39 @@ int linearSearch(const Road arr[], int n, int id) {
     return -1;
 }
 
-// BINARY SEARCH: look at the middle record and discard the half that cannot
-// contain the ID. Repeat. The data MUST be sorted by ID. Time: O(log n)
+// Linear search by name
+int linearSearchByName(const Road arr[], int n, const string & name) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i].name == name) return i;
+    } return -1;
+}
+
+// Binary search by ID
 int binarySearch(const Road arr[], int n, int id) {
-    int low = 0;
-    int high = n - 1;
+    int low = 0, high = n - 1;
     while (low <= high) {
-        int mid = (low + high) / 2;
+        int mid = low + (high - low) / 2;
         if (arr[mid].id == id) return mid;
-        else if (arr[mid].id < id) low = mid + 1;   // ID is in the right half
-        else high = mid - 1;                        // ID is in the left half
+        else if (arr[mid].id < id) low = mid + 1;
+        else high = mid - 1;
     }
     return -1;
+}
+
+// Check if sorted by ID
+bool isSortedById(const Road arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        if (arr[i].id > arr[i + 1].id) return false;
+    }
+    return true;
 }
 
 void searchSortCenter() {
     int choice;
     do {
+        Road* arr = getRoadArray();
+        int n = getRoadCount();
+
         cout << "\n=========================================\n"
              << "          SEARCH & SORT CENTER\n"
              << "=========================================\n"
@@ -38,23 +53,34 @@ void searchSortCenter() {
              << "[4] Sort by Name\n[5] Sort by Status\n[0] Back\n";
         choice = getInt("Enter your choice: ", 0, 5);
 
-        Road* roads = getRoadArray();
-        int n = getRoadCount();
         if (choice != 0 && n == 0) {
-            cout << "No road records yet. Add roads first.\n";
+            cout << "No records yet.\n";
         } else if (choice == 1) {
-            int i = linearSearch(roads, n, getInt("Road ID to search: ", 1, 99999));
-            if (i == -1) cout << "Road not found.\n";
-            else printRoad(roads[i]);
+            int by = getInt("Search by [1] ID or [2] Name: ", 1, 2);
+            int index;
+            if (by == 1) index = linearSearch(arr, n, getInt("Road ID: ", 1, 99999));
+            else index = linearSearchByName(arr, n, getText("Road name: "));
+            if (index == -1) cout << "Record not found.\n";
+            else printRoad(arr[index]);
         } else if (choice == 2) {
-            bubbleSort(roads, n, 1);   // binary search needs sorted data
-            cout << "(Roads were sorted by ID first.)\n";
-            int i = binarySearch(roads, n, getInt("Road ID to search: ", 1, 99999));
-            if (i == -1) cout << "Road not found.\n";
-            else printRoad(roads[i]);
-        } else if (choice >= 3 && choice <= 5) {
-            bubbleSort(roads, n, choice - 2);   // 3 -> mode 1, 4 -> mode 2, 5 -> mode 3
+            if (!isSortedById(arr, n)) {
+                cout << "Data is not sorted. Sorting by ID first...\n";
+                bubbleSort(arr, n, 1);
+            }
+            int index = binarySearch(arr, n, getInt("Road ID: ", 1, 99999));
+            if (index == -1) cout << "Record not found.\n";
+            else printRoad(arr[index]);
+        } else if (choice == 3) {
+            bubbleSort(arr, n, 1);
+            viewRoads();
+        } else if (choice == 4) {
+            bubbleSort(arr, n, 2);
+            viewRoads();
+        } else if (choice == 5) {
+            bubbleSort(arr, n, 3);
             viewRoads();
         }
     } while (choice != 0);
 }
+
+
