@@ -1,15 +1,20 @@
 #ifndef ALGORITHMS_H
 #define ALGORITHMS_H
 
+#include <string>
 #include "roads.h"
+using namespace std;
 
-// Both searches return the index of the road, or -1 if it is not found.
+
 int linearSearch(const Road arr[], int n, int id);
+int linearSearchByName(const Road arr[], int n, const string& name);
 int binarySearch(const Road arr[], int n, int id);   // array must be sorted by ID
 
-// mode: 1 = sort by ID, 2 = sort by name, 3 = sort by condition (status)
 void bubbleSort(Road arr[], int n, int mode);
+bool isSortedById(const Road arr[], int n);
 
+// Search & Sort Center menu
 void searchSortCenter();
 
 #endif
+
