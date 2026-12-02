@@ -1,27 +1,47 @@
-// SORTING: bubble sort, written by hand (no built-in sort)
+#include <iostream>
 #include "algorithms.h"
 using namespace std;
 
-// BUBBLE SORT: compare neighbouring records and swap them if they are in the
-// wrong order. After each pass the largest remaining value ends up at the end.
-// Time: O(n^2). If the data is already sorted, no swaps happen in the first
-// pass, so the swapped flag lets it stop early (best case O(n)).
-void bubbleSort(Road arr[], int n, int mode) {
-    for (int i = 0; i < n - 1; i++) {
-        bool swapped = false;
-        for (int j = 0; j < n - i - 1; j++) {
-            bool outOfOrder = false;
-            if (mode == 1 && arr[j].id > arr[j + 1].id) outOfOrder = true;
-            else if (mode == 2 && arr[j].name > arr[j + 1].name) outOfOrder = true;
-            else if (mode == 3 && arr[j].condition > arr[j + 1].condition) outOfOrder = true;
 
-            if (outOfOrder) {
-                Road temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
-                swapped = true;
+void searchSortCenter() {
+    int choice;
+    do {
+        Road* arr = getRoadArray();
+        int n = getRoadCount();
+
+        cout << "\n=========================================\n"
+             << "          SEARCH & SORT CENTER\n"
+             << "=========================================\n"
+             << "[1] Linear Search\n[2] Binary Search\n[3] Sort by ID\n"
+             << "[4] Sort by Name\n[5] Sort by Status\n[0] Back\n";
+        choice = getInt("Enter your choice: ", 0, 5);
+
+        if (choice != 0 && n == 0) {
+            cout << "No records yet.\n";
+        } else if (choice == 1) {
+            int by = getInt("Search by [1] ID or [2] Name: ", 1, 2);
+            int index;
+            if (by == 1) index = linearSearch(arr, n, getInt("Road ID: ", 1, 99999));
+            else index = linearSearchByName(arr, n, getText("Road name: "));
+            if (index == -1) cout << "Record not found.\n";
+            else printRoad(arr[index]);
+        } else if (choice == 2) {
+            if (!isSortedById(arr, n)) {
+                cout << "Data is not sorted. Sorting by ID first...\n";
+                bubbleSort(arr, n, 1);
             }
+            int index = binarySearch(arr, n, getInt("Road ID: ", 1, 99999));
+            if (index == -1) cout << "Record not found.\n";
+            else printRoad(arr[index]);
+        } else if (choice == 3) {
+            bubbleSort(arr, n, 1);
+            viewRoads();
+        } else if (choice == 4) {
+            bubbleSort(arr, n, 2);
+            viewRoads();
+        } else if (choice == 5) {
+            bubbleSort(arr, n, 3);
+            viewRoads();
         }
-        if (!swapped) break;
-    }
+    } while (choice != 0);
 }
