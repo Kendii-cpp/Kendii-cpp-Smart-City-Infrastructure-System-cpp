@@ -61,6 +61,7 @@ void viewRoads();
 void printRoad(const Road& r);
 int getRoadCount();
 int getHighTrafficCount();
+int getPoorConditionCount();
 Road* getRoadArray();
 
 #endif
@@ -149,14 +150,17 @@ int getResolvedCount();
 #ifndef ALGORITHMS_H
 #define ALGORITHMS_H
 
+using namespace std;
 
-// Both searches return the index of the road, or -1 if it is not found.
+
 int linearSearch(const Road arr[], int n, int id);
+int linearSearchByName(const Road arr[], int n, const string& name);
 int binarySearch(const Road arr[], int n, int id);   // array must be sorted by ID
 
-// mode: 1 = sort by ID, 2 = sort by name, 3 = sort by condition (status)
 void bubbleSort(Road arr[], int n, int mode);
+bool isSortedById(const Road arr[], int n);
 
+// Search & Sort Center menu
 void searchSortCenter();
 
 #endif
@@ -259,6 +263,13 @@ int getHighTrafficCount() {
     int count = 0;
     for (int i = 0; i < roadCount; i++)
         if (roads[i].traffic == 3) count++;
+    return count;
+}
+
+int getPoorConditionCount() {
+    int count = 0;
+    for (int i = 0; i < roadCount; i++)
+        if (roads[i].condition == 3) count++;
     return count;
 }
 
@@ -688,11 +699,9 @@ void requestMenu() {
 }
 
 // ---------- search.cpp ----------
-// SEARCHING + SEARCH & SORT CENTER (works on the road records)
 using namespace std;
 
-// LINEAR SEARCH: check each record one by one from the start.
-// Works on unsorted data. Time: O(n)
+// Linear search by ID
 int linearSearch(const Road arr[], int n, int id) {
     for (int i = 0; i < n; i++) {
         if (arr[i].id == id) return i;
@@ -700,23 +709,64 @@ int linearSearch(const Road arr[], int n, int id) {
     return -1;
 }
 
-// BINARY SEARCH: look at the middle record and discard the half that cannot
-// contain the ID. Repeat. The data MUST be sorted by ID. Time: O(log n)
+// Linear search by name
+int linearSearchByName(const Road arr[], int n, const string & name) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i].name == name) return i;
+    } return -1;
+}
+
+// Binary search by ID
 int binarySearch(const Road arr[], int n, int id) {
-    int low = 0;
-    int high = n - 1;
+    int low = 0, high = n - 1;
     while (low <= high) {
-        int mid = (low + high) / 2;
+        int mid = low + (high - low) / 2;
         if (arr[mid].id == id) return mid;
-        else if (arr[mid].id < id) low = mid + 1;   // ID is in the right half
-        else high = mid - 1;                        // ID is in the left half
+        else if (arr[mid].id < id) low = mid + 1;
+        else high = mid - 1;
     }
     return -1;
 }
 
+// Check if sorted by ID
+bool isSortedById(const Road arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        if (arr[i].id > arr[i + 1].id) return false;
+    }
+    return true;
+}
+
+// ---------- sorting.cpp ----------
+using namespace std;
+
+
+// Bubble sort - O(n^2). mode 1 = ID, 2 = Name, 3 = Status
+void bubbleSort(Road arr[], int n, int mode) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            bool swapNeeded = false;
+            if (mode == 1 && arr[j].id > arr[j + 1].id) swapNeeded = true;
+            else if (mode == 2 && arr[j].name > arr[j + 1].name) swapNeeded = true;
+            else if (mode == 3 && arr[j].condition > arr[j + 1].condition) swapNeeded = true;
+            if (swapNeeded) {
+                Road temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+// ---------- searchsortcenter.cpp ----------
+using namespace std;
+
+
 void searchSortCenter() {
     int choice;
     do {
+        Road* arr = getRoadArray();
+        int n = getRoadCount();
+
         cout << "\n=========================================\n"
              << "          SEARCH & SORT CENTER\n"
              << "=========================================\n"
@@ -724,59 +774,37 @@ void searchSortCenter() {
              << "[4] Sort by Name\n[5] Sort by Status\n[0] Back\n";
         choice = getInt("Enter your choice: ", 0, 5);
 
-        Road* roads = getRoadArray();
-        int n = getRoadCount();
         if (choice != 0 && n == 0) {
-            cout << "No road records yet. Add roads first.\n";
+            cout << "No records yet.\n";
         } else if (choice == 1) {
-            int i = linearSearch(roads, n, getInt("Road ID to search: ", 1, 99999));
-            if (i == -1) cout << "Road not found.\n";
-            else printRoad(roads[i]);
+            int by = getInt("Search by [1] ID or [2] Name: ", 1, 2);
+            int index;
+            if (by == 1) index = linearSearch(arr, n, getInt("Road ID: ", 1, 99999));
+            else index = linearSearchByName(arr, n, getText("Road name: "));
+            if (index == -1) cout << "Record not found.\n";
+            else printRoad(arr[index]);
         } else if (choice == 2) {
-            bubbleSort(roads, n, 1);   // binary search needs sorted data
-            cout << "(Roads were sorted by ID first.)\n";
-            int i = binarySearch(roads, n, getInt("Road ID to search: ", 1, 99999));
-            if (i == -1) cout << "Road not found.\n";
-            else printRoad(roads[i]);
-        } else if (choice >= 3 && choice <= 5) {
-            bubbleSort(roads, n, choice - 2);   // 3 -> mode 1, 4 -> mode 2, 5 -> mode 3
+            if (!isSortedById(arr, n)) {
+                cout << "Data is not sorted. Sorting by ID first...\n";
+                bubbleSort(arr, n, 1);
+            }
+            int index = binarySearch(arr, n, getInt("Road ID: ", 1, 99999));
+            if (index == -1) cout << "Record not found.\n";
+            else printRoad(arr[index]);
+        } else if (choice == 3) {
+            bubbleSort(arr, n, 1);
+            viewRoads();
+        } else if (choice == 4) {
+            bubbleSort(arr, n, 2);
+            viewRoads();
+        } else if (choice == 5) {
+            bubbleSort(arr, n, 3);
             viewRoads();
         }
     } while (choice != 0);
 }
 
-// ---------- sorting.cpp ----------
-// SORTING: bubble sort, written by hand (no built-in sort)
-using namespace std;
-
-// BUBBLE SORT: compare neighbouring records and swap them if they are in the
-// wrong order. After each pass the largest remaining value ends up at the end.
-// Time: O(n^2). If the data is already sorted, no swaps happen in the first
-// pass, so the swapped flag lets it stop early (best case O(n)).
-void bubbleSort(Road arr[], int n, int mode) {
-    for (int i = 0; i < n - 1; i++) {
-        bool swapped = false;
-        for (int j = 0; j < n - i - 1; j++) {
-            bool outOfOrder = false;
-            if (mode == 1 && arr[j].id > arr[j + 1].id) outOfOrder = true;
-            else if (mode == 2 && arr[j].name > arr[j + 1].name) outOfOrder = true;
-            else if (mode == 3 && arr[j].condition > arr[j + 1].condition) outOfOrder = true;
-
-            if (outOfOrder) {
-                Road temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
-                swapped = true;
-            }
-        }
-        if (!swapped) break;
-    }
-}
-
 // ---------- matrix.cpp ----------
-// MATRIX: City Road Connectivity
-// Rows and columns are districts. 1 means a road directly connects the two
-// districts, 0 means it does not.
 using namespace std;
 
 const int SIZE = 4;
@@ -788,35 +816,120 @@ static int roadMatrix[SIZE][SIZE] = {
     {0, 1, 1, 0}
 };
 
-// Matrix display: nested loops, O(n^2)
-void displayMatrix() {
-    cout << "\n   ";
-    for (int j = 0; j < SIZE; j++) cout << DISTRICT_NAMES[j] << " ";
+static int busMatrix[SIZE][SIZE] = {
+    {0, 1, 0, 1},
+    {1, 0, 0, 0},
+    {0, 0, 0, 1},
+    {1, 0, 1, 0}
+};
+
+// MATRIX DISPLAY: nested loops, O(n^2)
+static void printMatrix(const int m[SIZE][SIZE], const string& title) {
+    cout << "\n" << title << "\n    ";
+    for (int j = 0; j < SIZE; j++) cout << DISTRICT_NAMES[j] << "  ";
     cout << "\n";
     for (int i = 0; i < SIZE; i++) {
-        cout << DISTRICT_NAMES[i] << "  ";
-        for (int j = 0; j < SIZE; j++) cout << roadMatrix[i][j] << " ";
+        cout << DISTRICT_NAMES[i] << "   ";
+        for (int j = 0; j < SIZE; j++) cout << m[i][j] << "  ";
         cout << "\n";
     }
 }
 
-// Row processing: adding up one row gives the number of roads at that district.
-void countConnections() {
+// ROW PROCESSING: a row sum = number of roads leaving that district.
+// COLUMN PROCESSING: a column sum = number of roads arriving at it.
+// In a two-way road network the two numbers must match.
+static void countConnections() {
+    cout << "\nDistrict | Row total (out) | Column total (in)\n";
+    int busiest = 0, busiestTotal = -1;
     for (int i = 0; i < SIZE; i++) {
-        int total = 0;
-        for (int j = 0; j < SIZE; j++) total += roadMatrix[i][j];
-        cout << "District " << DISTRICT_NAMES[i] << " has " << total << " connection(s)\n";
+        int rowTotal = 0, colTotal = 0;
+        for (int j = 0; j < SIZE; j++) {
+            rowTotal += roadMatrix[i][j];
+            colTotal += roadMatrix[j][i];
+        }
+        cout << "   " << DISTRICT_NAMES[i] << "     |        " << rowTotal
+             << "        |        " << colTotal << "\n";
+        if (rowTotal > busiestTotal) {
+            busiestTotal = rowTotal;
+            busiest = i;
+        }
     }
+    cout << "Most connected district: " << DISTRICT_NAMES[busiest]
+         << " (" << busiestTotal << " roads)\n";
+}
+
+// Build or remove a road between two districts.
+// Roads are two-way, so both [a][b] and [b][a] are changed.
+static void editConnection() {
+    int a = getInt("First district (1=A, 2=B, 3=C, 4=D): ", 1, SIZE) - 1;
+    int b = getInt("Second district (1=A, 2=B, 3=C, 4=D): ", 1, SIZE) - 1;
+    if (a == b) {
+        cout << "A district cannot connect to itself.\n";
+        return;
+    }
+    int value = getInt("Set connection (1 = road exists, 0 = no road): ", 0, 1);
+    roadMatrix[a][b] = value;
+    roadMatrix[b][a] = value;
+    cout << "Connection " << DISTRICT_NAMES[a] << " - " << DISTRICT_NAMES[b] << " updated.\n";
+}
+
+// MATRIX ADDITION: result[i][j] = road[i][j] + bus[i][j]
+// 0 = no link, 1 = one type of link, 2 = both road and bus.
+static void addMatrices() {
+    int result[SIZE][SIZE];
+    for (int i = 0; i < SIZE; i++)
+        for (int j = 0; j < SIZE; j++)
+            result[i][j] = roadMatrix[i][j] + busMatrix[i][j];
+    printMatrix(roadMatrix, "Road matrix");
+    printMatrix(busMatrix, "Bus-route matrix");
+    printMatrix(result, "Combined matrix (road + bus)");
+    cout << "(2 means the districts are linked by both a road and a bus route.)\n";
+}
+
+// MATRIX MULTIPLICATION: result = road x road
+// result[i][j] = number of different 2-road routes from i to j (via one
+// middle district). The diagonal shows each district's own connection count.
+// Time: O(n^3)
+static void multiplyMatrices() {
+    int result[SIZE][SIZE];
+    for (int i = 0; i < SIZE; i++) {
+        for (int j = 0; j < SIZE; j++) {
+            result[i][j] = 0;
+            for (int k = 0; k < SIZE; k++)
+                result[i][j] += roadMatrix[i][k] * roadMatrix[k][j];
+        }
+    }
+    printMatrix(result, "Road x Road (number of 2-road routes)");
+}
+
+// Check whether two districts are directly connected (matrix lookup, O(1)).
+static void checkConnection() {
+    int a = getInt("From district (1=A, 2=B, 3=C, 4=D): ", 1, SIZE) - 1;
+    int b = getInt("To district   (1=A, 2=B, 3=C, 4=D): ", 1, SIZE) - 1;
+    if (roadMatrix[a][b] == 1)
+        cout << DISTRICT_NAMES[a] << " and " << DISTRICT_NAMES[b] << " are directly connected.\n";
+    else
+        cout << DISTRICT_NAMES[a] << " and " << DISTRICT_NAMES[b] << " are NOT directly connected.\n";
 }
 
 void matrixMenu() {
     int choice;
     do {
         cout << "\n--- ROAD CONNECTIVITY MATRIX ---\n"
-             << "[1] Display Matrix\n[2] Count Connections per District\n[0] Back\n";
-        choice = getInt("Enter your choice: ", 0, 2);
-        if (choice == 1) displayMatrix();
+             << "[1] Display Matrix\n"
+             << "[2] Count Connections (row/column totals)\n"
+             << "[3] Add / Remove a Road\n"
+             << "[4] Matrix Addition (road + bus)\n"
+             << "[5] Matrix Multiplication (2-road routes)\n"
+             << "[6] Check Direct Connection\n"
+             << "[0] Back\n";
+        choice = getInt("Enter your choice: ", 0, 6);
+        if (choice == 1) printMatrix(roadMatrix, "City Road Connectivity Matrix");
         else if (choice == 2) countConnections();
+        else if (choice == 3) editConnection();
+        else if (choice == 4) addMatrices();
+        else if (choice == 5) multiplyMatrices();
+        else if (choice == 6) checkConnection();
     } while (choice != 0);
 }
 
@@ -824,17 +937,34 @@ void matrixMenu() {
 // SMART CITY INFRASTRUCTURE SYSTEM: main menu
 using namespace std;
 
+// City statistics (Member 5)
 void showStatistics() {
+    int roads = getRoadCount();
+    int high = getHighTrafficCount();
+    int poor = getPoorConditionCount();
+    int pending = getPendingCount();
+    int resolved = getResolvedCount();
+    int totalRequests = pending + resolved;   // in-progress ones are not counted here
+
     cout << "\n=========================================\n"
          << "            CITY STATISTICS\n"
          << "=========================================\n"
-         << "Total Roads        : " << getRoadCount() << "\n"
-         << "High Traffic Roads : " << getHighTrafficCount() << "\n"
-         << "Public Facilities  : " << getFacilityCount() << "\n"
-         << "Emergency Units    : " << getEmergencyCount() << "\n"
-         << "Pending Requests   : " << getPendingCount() << "\n"
-         << "Resolved Requests  : " << getResolvedCount() << "\n"
-         << "=========================================\n";
+         << "Total Roads         : " << roads << "\n"
+         << "High Traffic Roads  : " << high << "\n"
+         << "Roads in Poor Cond. : " << poor << "\n";
+    if (roads > 0) {
+        cout << "High Traffic Share  : " << (high * 100.0 / roads) << "%\n"
+             << "Poor Condition Share: " << (poor * 100.0 / roads) << "%\n";
+    }
+    cout << "Public Facilities   : " << getFacilityCount() << "\n"
+         << "Emergency Units     : " << getEmergencyCount() << "\n"
+         << "Pending Requests    : " << pending << "\n"
+         << "Resolved Requests   : " << resolved << "\n";
+    if (totalRequests > 0) {
+        cout << "Resolution Rate     : " << (resolved * 100.0 / totalRequests)
+             << "% (of pending + resolved)\n";
+    }
+    cout << "=========================================\n";
 }
 
 void showSystemInformation() {
@@ -842,7 +972,13 @@ void showSystemInformation() {
          << "            SYSTEM INFORMATION\n"
          << "=========================================\n"
          << "Smart City Infrastructure System (C++)\n"
-         << "Members: (type your group's names here)\n\n";
+         << "Members:\n"
+         << "  1. Delacruz, Kandiess P.        - Project Leader / System Integration\n"
+         << "  2. Manzon, Deryll Angelene F.   - Data Management\n"
+         << "  3. Chen, Adelyn Kaye R.         - Algorithms\n"
+         << "  4. Castro, Alyana Jade F.       - Memory & Pointers\n"
+         << "  5. Espejo, Saira Ann P.         - Matrix & Analytics\n"
+         << "  6. Boniquit, Justine Reign P.   - QA / Documentation\n\n";
     pointerDemo();
 }
 
