@@ -9,17 +9,34 @@
 #include "common.h"
 using namespace std;
 
+// City statistics (Member 5)
 void showStatistics() {
+    int roads = getRoadCount();
+    int high = getHighTrafficCount();
+    int poor = getPoorConditionCount();
+    int pending = getPendingCount();
+    int resolved = getResolvedCount();
+    int totalRequests = pending + resolved;   // in-progress ones are not counted here
+
     cout << "\n=========================================\n"
          << "            CITY STATISTICS\n"
          << "=========================================\n"
-         << "Total Roads        : " << getRoadCount() << "\n"
-         << "High Traffic Roads : " << getHighTrafficCount() << "\n"
-         << "Public Facilities  : " << getFacilityCount() << "\n"
-         << "Emergency Units    : " << getEmergencyCount() << "\n"
-         << "Pending Requests   : " << getPendingCount() << "\n"
-         << "Resolved Requests  : " << getResolvedCount() << "\n"
-         << "=========================================\n";
+         << "Total Roads         : " << roads << "\n"
+         << "High Traffic Roads  : " << high << "\n"
+         << "Roads in Poor Cond. : " << poor << "\n";
+    if (roads > 0) {
+        cout << "High Traffic Share  : " << (high * 100.0 / roads) << "%\n"
+             << "Poor Condition Share: " << (poor * 100.0 / roads) << "%\n";
+    }
+    cout << "Public Facilities   : " << getFacilityCount() << "\n"
+         << "Emergency Units     : " << getEmergencyCount() << "\n"
+         << "Pending Requests    : " << pending << "\n"
+         << "Resolved Requests   : " << resolved << "\n";
+    if (totalRequests > 0) {
+        cout << "Resolution Rate     : " << (resolved * 100.0 / totalRequests)
+             << "% (of pending + resolved)\n";
+    }
+    cout << "=========================================\n";
 }
 
 void showSystemInformation() {
@@ -27,7 +44,13 @@ void showSystemInformation() {
          << "            SYSTEM INFORMATION\n"
          << "=========================================\n"
          << "Smart City Infrastructure System (C++)\n"
-         << "Members: (type your group's names here)\n\n";
+         << "Members:\n"
+         << "  1. Delacruz, Kandiess P.        - Project Leader / System Integration\n"
+         << "  2. Manzon, Deryll Angelene F.   - Data Management\n"
+         << "  3. Chen, Adelyn Kaye R.         - Algorithms\n"
+         << "  4. Castro, Alyana Jade F.       - Memory & Pointers\n"
+         << "  5. Espejo, Saira Ann P.         - Matrix & Analytics\n"
+         << "  6. Boniquit, Justine Reign P.   - QA / Documentation\n\n";
     pointerDemo();
 }
 
