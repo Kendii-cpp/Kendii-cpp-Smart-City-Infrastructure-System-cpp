@@ -95,6 +95,13 @@ int getHighTrafficCount() {
     return count;
 }
 
+int getPoorConditionCount() {
+    int count = 0;
+    for (int i = 0; i < roadCount; i++)
+        if (roads[i].condition == 3) count++;
+    return count;
+}
+
 void roadMenu() {
     int choice;
     do {
