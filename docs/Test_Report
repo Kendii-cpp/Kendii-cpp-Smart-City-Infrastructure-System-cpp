@@ -1,0 +1,167 @@
+# Test Report: Smart City Infrastructure System
+
+## 1. Project and tester details
+
+| Item | Entry |
+|---|---|
+| Project | Smart City Infrastructure System (C++) |
+| Course | Data Structures and Algorithms |
+| Tested by | Alyana Jade Castro |
+| Date tested | December 13 |
+| Version tested | Integrated project (multi-file) |
+
+## 2. Test environment
+
+| Item | Entry |
+|---|---|
+| Operating system | MacOS and Windows |
+| Compiler and version | [Enter, run `g++ --version`] |
+| Build command | `g++ -std=c++11 src/*.cpp -Iinclude -o smartcity` |
+| Program started with | `./smartcity` (Windows: `smartcity.exe`) |
+
+## 3. How to run the tests
+
+1. Compile the program with the build command above.
+2. Restart the program before any test that expects an empty list, because records are only kept while it is running.
+3. Enter the input steps exactly as written. The numbers in brackets are menu choices.
+4. Write what the program actually printed in the Actual result column.
+5. Mark PASS if the actual result matches the expected result. Otherwise mark FAIL and log it in the bug table.
+
+## 4. Test cases
+
+### A. Dashboard and input validation
+
+| ID | Scenario | Input steps | Expected result | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| TC-01 | Dashboard shows and exits | Run the program, enter 0 | Menu lists options 1 to 8 and 0 with the right titles. `Goodbye!` is printed and the program ends | | |
+| TC-02 | Letters at a menu | Enter abc at the dashboard, then 0 | `Invalid input. Enter a number from 0 to 8.` and the menu asks again | | |
+| TC-03 | Out-of-range menu choice | Enter 99 at the dashboard, then 0 | The same invalid input message, no crash | | |
+| TC-04 | Empty text rejected | Roads (1), Add (1), ID 7, press Enter on the name, then type Main St, location Pasig, traffic 2, condition 1 | `Input cannot be empty.` appears, then `Road added.` | | |
+
+### B. Roads
+
+| ID | Scenario | Input steps | Expected result | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| TC-05 | Add road | Roads (1), Add (1), ID 101, name Rizal Ave, location Pasig, traffic 3, condition 2 | `Road added.` | | |
+| TC-06 | View roads | After TC-05, View (2) | Road 101 is shown: Rizal Ave, Pasig, traffic High, condition Fair | | |
+| TC-07 | Duplicate ID | After TC-05, Add (1) with ID 101 | `That ID already exists.` | | |
+| TC-08 | Invalid traffic level | Add ID 102, name Main St, location Cubao, traffic 9, then 2, condition 1 | `Invalid input. Enter a number from 1 to 3.` then `Road added.` | | |
+| TC-09 | Search found | After TC-05, Search (5), ID 101 | Road 101 is displayed | | |
+| TC-10 | Search not found | Search (5), ID 99999 | `Road not found.` | | |
+| TC-11 | Update road | After TC-05, Update (3), ID 101, name Rizal Avenue, location Makati, traffic 1, condition 1, then View (2) | `Road updated.` The view shows Rizal Avenue, Makati, traffic Low, condition Good | | |
+| TC-12 | Delete road | After TC-05, Delete (4), ID 101, then View (2) | `Road deleted.` then `No roads recorded.` | | |
+| TC-13 | Delete not found | Delete (4), ID 99999 | `Road not found.` | | |
+| TC-14 | View with no roads | View (2) in a fresh run | `No roads recorded.` | | |
+| TC-15 | Sort roads | Add ID 30 Alpha, ID 10 Bravo, ID 20 Charlie, then Sort (6) | Listed in the order 10 Bravo, 20 Charlie, 30 Alpha | | |
+| TC-16 | Array full | Add 50 roads with different IDs, then try to add a 51st | `Road storage is full.` | | |
+
+### C. Facilities
+
+| ID | Scenario | Input steps | Expected result | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| TC-17 | Add facility | Facilities (2), Add (1), ID 1, City Hospital, Hospital, Manila, capacity 500, status Open | `Facility added.` | | |
+| TC-18 | View facilities | After TC-17, View (2) | Facility 1 is shown: City Hospital, Hospital, Manila, capacity 500, Open | | |
+| TC-19 | Duplicate ID | After TC-17, Add (1) with ID 1 | `That ID already exists.` | | |
+| TC-20 | Update facility | After TC-17, Update (3), ID 1, New Hospital, Clinic, Cubao, capacity 300, status Closed, then View (2) | `Facility updated.` The view shows the new values | | |
+| TC-21 | Delete facility | After TC-17, Delete (4), ID 1, then View (2) | `Facility deleted.` then `No facilities recorded.` | | |
+| TC-22 | Search not found | Search (5), ID 99 | `Facility not found.` | | |
+| TC-23 | Array full | Add 50 facilities with different IDs, then try a 51st | `Facility storage is full.` | | |
+
+### D. Emergency services
+
+| ID | Scenario | Input steps | Expected result | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| TC-24 | Add unit | Emergency (3), Add (1), ID 1, Ambulance, Station 1, available 1 (Yes), Standby | `Unit added.` | | |
+| TC-25 | View units | After TC-24, View (2) | Unit 1 is shown: Ambulance, Station 1, Available Yes, Standby | | |
+| TC-26 | Unavailable unit | After TC-24, Add ID 2, Fire Truck, Station 2, available 2 (No), Dispatched, then View (2) | Unit 2 shows Available No and Dispatched | | |
+| TC-27 | Delete then search | After TC-24, Delete (4), ID 1, then Search (5), ID 1 | `Unit deleted.` then `Unit not found.` | | |
+
+### E. Utilities (dynamic memory)
+
+| ID | Scenario | Input steps | Expected result | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| TC-28 | Size prompt appears | Utilities (4) | `How many utility records do you need? (1-100):` is asked before the menu | | |
+| TC-29 | Add utility | Size 2, Add (1), ID 1, Water, Area 1, Normal, usage 40 | `Utility added.` | | |
+| TC-30 | Dynamic array full | Size 2, add two utilities, then try a third | `Utility storage is full.` | | |
+| TC-31 | Invalid size | At the size prompt enter 0, then 101, then 2 | `Invalid input. Enter a number from 1 to 100.` each time, then the menu opens | | |
+| TC-32 | Search not found | Size 2, Search (5), ID 99 | `Utility not found.` | | |
+| TC-33 | Delete shifts records | Size 3, add ID 1 Water, ID 2 Gas, ID 3 Waste, Delete ID 2, then View (2) | `Utility deleted.` The view lists IDs 1 and 3 only | | |
+| TC-34 | Exit after using utilities | Use the Utilities menu, go back with 0, then exit with 0 | `Goodbye!` and the program ends with no crash (memory is freed with `delete[]`) | | |
+
+### F. Citizen service requests
+
+| ID | Scenario | Input steps | Expected result | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| TC-35 | Add request | Requests (5), Add (1), ID 1, Juan, Road Repair, Cubao, priority 3 | `Request added (Pending).` | | |
+| TC-36 | View requests | After TC-35, View (2) | Request 1 is shown: Juan, Road Repair, Cubao, Priority High, Pending | | |
+| TC-37 | Update status | After TC-35, Update (3), ID 1, priority 2, status 3, then View (2) | `Request updated.` The view shows Priority Medium and Resolved | | |
+| TC-38 | Delete then search | After TC-35, Delete (4), ID 1, then Search (5), ID 1 | `Request deleted.` then `Request not found.` | | |
+
+### G. Search and Sort Center
+
+Setup for TC-39 to TC-46: add three roads in this order: ID 30 Echo Road (Pasig, traffic 3, condition 3), ID 10 Bravo Ave (Cubao, traffic 2, condition 1), ID 20 Delta St (Makati, traffic 3, condition 2).
+
+| ID | Scenario | Input steps | Expected result | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| TC-39 | Linear search by ID | Search and Sort (7), Linear Search (1), by ID (1), ID 20 | Road 20 Delta St is displayed | | |
+| TC-40 | Linear search by name | Linear Search (1), by name (2), Delta St | Road 20 Delta St is displayed | | |
+| TC-41 | Linear search not found | Linear Search (1), by ID (1), ID 99 | `Record not found.` | | |
+| TC-42 | Binary search on unsorted data | Binary Search (2), ID 20 | `Data is not sorted. Sorting by ID first...` then road 20 is displayed | | |
+| TC-43 | Binary search not found | Binary Search (2), ID 99 | `Record not found.` | | |
+| TC-44 | Sort by ID | Sort by ID (3) | Order 10 Bravo, 20 Delta, 30 Echo | | |
+| TC-45 | Sort by name | Sort by Name (4) | Order Bravo, Delta, Echo | | |
+| TC-46 | Sort by status | Sort by Status (5) | Ordered by condition: Bravo (Good), Delta (Fair), Echo (Poor) | | |
+| TC-47 | No roads yet | In a fresh run, Search and Sort (7), Linear Search (1) | `No records yet.` | | |
+
+### H. Road connectivity matrix
+
+Open the matrix with Roads (1), then Road Connectivity Matrix (7).
+
+| ID | Scenario | Input steps | Expected result | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| TC-48 | Display matrix | Display Matrix (1) | City Road Connectivity Matrix with rows A 0 1 1 0, B 1 0 1 1, C 1 1 0 1, D 0 1 1 0 | | |
+| TC-49 | Row and column totals | Count Connections (2) | A table of row and column totals, then `Most connected district: B (3 roads)` | | |
+| TC-50 | Add a road | Add / Remove a Road (3), districts 1 and 4, value 1, then Display (1) | `Connection A - D updated.` Row A becomes 0 1 1 1 | | |
+| TC-51 | Same district | Add / Remove a Road (3), districts 2 and 2 | `A district cannot connect to itself.` | | |
+| TC-52 | Matrix addition | Matrix Addition (4) | Combined matrix (road + bus) with row A 0 2 1 1, and the note that 2 means both a road and a bus route | | |
+| TC-53 | Matrix multiplication | Matrix Multiplication (5) | Road x Road (number of 2-road routes) with row A 2 1 1 2 | | |
+| TC-54 | Districts connected | Check Direct Connection (6), districts 1 and 2 | `A and B are directly connected.` | | |
+| TC-55 | Districts not connected | Check Direct Connection (6), districts 1 and 4 | `A and D are NOT directly connected.` | | |
+
+### I. Statistics and system information
+
+| ID | Scenario | Input steps | Expected result | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| TC-56 | Statistics with no data | In a fresh run, City Statistics (6) | All counts show 0 and no percentage lines appear | | |
+| TC-57 | Statistics with data | Add roads (traffic 3, condition 3), (traffic 3, condition 1), (traffic 1, condition 3), one facility, one emergency unit, and two requests where one is updated to Resolved, then City Statistics (6) | Total Roads 3, High Traffic Roads 2, Roads in Poor Cond. 2, both shares 66.6667%, Public Facilities 1, Emergency Units 1, Pending Requests 1, Resolved Requests 1, Resolution Rate 50% | | |
+| TC-58 | System information | System Information (8) | The six member names are listed, and the pointer demo shows `*ptr` = 100, then value = 200 after the change | | |
+
+## 5. Screenshots checklist
+
+Save each screenshot in the `screenshots/` folder with the file name shown. The links work once the files are uploaded.
+
+| # | Screen to capture | File | Done |
+|---|---|---|---|
+| 1 | Dashboard menu | [01_dashboard.png](../screenshots/01_dashboard.png) | |
+| 2 | Add road, success and duplicate ID error | [02_roads_add.png](../screenshots/02_roads_add.png) | |
+| 3 | View roads | [03_roads_view.png](../screenshots/03_roads_view.png) | |
+| 4 | Update and delete a road | [04_roads_update_delete.png](../screenshots/04_roads_update_delete.png) | |
+| 5 | Invalid input handling | [05_invalid_input.png](../screenshots/05_invalid_input.png) | |
+| 6 | Array full message | [06_array_full.png](../screenshots/06_array_full.png) | |
+| 7 | Facilities, Emergency, and Requests working | [07_other_modules.png](../screenshots/07_other_modules.png) | |
+| 8 | Utilities size prompt and full message | [08_utilities.png](../screenshots/08_utilities.png) | |
+| 9 | Linear and binary search | [09_search.png](../screenshots/09_search.png) | |
+| 10 | Sorting results | [10_sort.png](../screenshots/10_sort.png) | |
+| 11 | Matrix display and operations | [11_matrix.png](../screenshots/11_matrix.png) | |
+| 12 | City Statistics | [12_statistics.png](../screenshots/12_statistics.png) | |
+| 13 | System Information and pointer demo | [13_system_info.png](../screenshots/13_system_info.png) | |
+
+## 6. Bugs found and fixes
+
+| Bug ID | Description | Found by | Fix | Retested |
+|---|---|---|---|---|
+| BUG-01 | `searchsortcenter.cpp` did not compile, because `getInt` and `getText` were used without including `common.h` | Integration | Added the include lines for `roads.h` and `common.h` | Yes, compiles and runs |
+| BUG-02 | `matrix.cpp` did not compile, because it had no include lines | Integration | Added `iostream`, `string`, `matrix.h`, and `common.h` | Yes, compiles and runs |
+| BUG-03 | `showStatistics()` called `getPoorConditionCount()`, which did not exist | Integration | Added the function to `roads.h` and `roads.cpp` | Yes, compiles and runs |
+| BUG-04 | In an early request tracker draft, records were never counted, so added records did not appear | Code review | Added `count++` after a record is accepted | [Enter] |
+| BUG-05 | In the same draft, the delete loop stopped one record early (`count - 2`), so the last record was not shifted | Code review | Changed the loop limit to `count - 1` | [Enter] |
